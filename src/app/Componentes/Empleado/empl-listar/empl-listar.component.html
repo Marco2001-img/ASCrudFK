@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Empleados</h2>
+      <div class="input-group mt-2">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Buscar por puesto..."
+          [(ngModel)]="puestoBusqueda"
+        />
+        <button class="btn btn-primary" (click)="buscarPorPuesto()">Buscar</button>
+        <button class="btn btn-secondary" (click)="listarEmpleados()">Limpiar</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Apellido Paterno</th>
+            <th scope="col">Apellido Materno</th>
+            <th scope="col">Edad</th>
+            <th scope="col">Contacto</th>
+            <th scope="col">Puesto</th>
+            <th scope="col">Departamento</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (empl of empleados; track empl.idEmpleados) {
+          <tr>
+            <td>{{ empl.idEmpleados }}</td>
+            <td>{{ empl.nombre }}</td>
+            <td>{{ empl.aPaterno }}</td>
+            <td>{{ empl.aMaterno }}</td>
+            <td>{{ empl.edad }}</td>
+            <td>{{ empl.contacto }}</td>
+            <td>{{ empl.puesto }}</td>
+            <td>{{ empl.departamentoId.nombre }}</td>
+            <td>
+              <div class="btn-group" role="group" aria-label="Basic example">
+                <button type="button" class="btn btn-warning" (click)="editarEmpleado(empl)">
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  (click)="eliminarEmpleado(empl.idEmpleados)"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+          }@empty {
+          <td colspan="2" style="text-align: center">No existen Resgistros</td>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

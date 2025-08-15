@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Departamentos</h2>
+    </div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>NOMBRE</th>
+            <th>ACCIONES</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let depa of depas; trackBy: trackByDepaId">
+            <td>{{ depa.idDepartamento }}</td>
+            <td>{{ depa.nombre }}</td>
+            <td>
+              <div class="btn-group" role="group">
+                <button class="btn btn-warning" (click)="editarButon(depa)">EDITAR</button>
+                <button class="btn btn-danger" (click)="eliminarButtom(depa.idDepartamento)">ELIMINAR</button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="depas.length === 0">
+            <td colspan="3" class="text-center text-danger">
+              No existen registros
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
